@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passômetro Médico</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Pacientes</h2>
+            <ul id="patient-list">
+                <!-- Lista de pacientes será renderizada aqui -->
+            </ul>
+            <button id="add-patient-btn" class="button primary">Adicionar Novo Paciente</button>
+        </aside>
+
+        <main class="content">
+            <header class="patient-header">
+                <h1 id="patient-name-display">Selecione um Paciente ou Adicione um Novo</h1>
+                <div class="patient-info">
+                    <p>Idade: <span id="patient-age-display">--</span></p>
+                    <p>Peso: <span id="patient-weight-display">-- kg</span></p>
+                </div>
+                <button id="edit-patient-details-btn" class="button secondary" style="display: none;">Editar Detalhes</button>
+            </header>
+
+            <div id="patient-details-view" style="display: none;">
+                <div class="tabs">
+                    <button class="tab-button active" data-tab="diagnoses">Diagnósticos</button>
+                    <button class="tab-button" data-tab="medications">Antecedentes (Medicamentos)</button>
+                    <button class="tab-button" data-tab="pendencies">Pendências</button>
+                    <button class="tab-button" data-tab="programming">Programação</button>
+                </div>
+
+                <div id="tab-content-diagnoses" class="tab-content active">
+                    <h3>Diagnósticos Atuais</h3>
+                    <ul id="current-diagnoses-list"></ul>
+                    <div class="input-group">
+                        <input type="text" id="new-current-diagnosis-input" placeholder="Novo diagnóstico atual">
+                        <button id="add-current-diagnosis-btn" class="button small">Adicionar</button>
+                    </div>
+
+                    <h3>Diagnósticos Prévios</h3>
+                    <ul id="previous-diagnoses-list"></ul>
+                    <div class="input-group">
+                        <input type="text" id="new-previous-diagnosis-input" placeholder="Novo diagnóstico prévio">
+                        <button id="add-previous-diagnosis-btn" class="button small">Adicionar</button>
+                    </div>
+                </div>
+
+                <div id="tab-content-medications" class="tab-content">
+                    <h3>Medicamentos em Uso</h3>
+                    <ul id="medications-list"></ul>
+                    <div class="input-group">
+                        <input type="text" id="new-medication-input" placeholder="Novo medicamento">
+                        <button id="add-medication-btn" class="button small">Adicionar</button>
+                    </div>
+                </div>
+
+                <div id="tab-content-pendencies" class="tab-content">
+                    <h3>Pendências</h3>
+                    <ul id="pendencies-list"></ul>
+                    <div class="input-group">
+                        <input type="text" id="new-pendency-input" placeholder="Nova pendência">
+                        <button id="add-pendency-btn" class="button small">Adicionar</button>
+                    </div>
+                </div>
+
+                <div id="tab-content-programming" class="tab-content">
+                    <h3>Programação</h3>
+                    <ul id="programming-list"></ul>
+                    <div class="input-group">
+                        <input type="text" id="new-programming-input" placeholder="Nova programação">
+                        <button id="add-programming-btn" class="button small">Adicionar</button>
+                    </div>
+                </div>
+
+                <div class="save-section">
+                    <button id="save-patient-btn" class="button primary">Salvar Alterações</button>
+                    <p id="save-message" class="save-message"></p>
+                </div>
+            </div>
+
+            <!-- Modal para edição de detalhes do paciente -->
+            <div id="edit-patient-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close-button">&times;</span>
+                    <h2>Editar Detalhes do Paciente</h2>
+                    <label for="modal-patient-name">Nome:</label>
+                    <input type="text" id="modal-patient-name">
+                    <label for="modal-patient-dob">Data de Nascimento:</label>
+                    <input type="date" id="modal-patient-dob">
+                    <label for="modal-patient-weight">Peso (kg):</label>
+                    <input type="number" id="modal-patient-weight" step="0.1">
+                    <button id="save-modal-details-btn" class="button primary">Salvar Detalhes</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
